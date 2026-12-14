@@ -193,3 +193,16 @@ nameInput.addEventListener("input", () => {
 });
 
 renderSupporters();
+
+// Дансны дугаар хуулах
+const copyBtn = document.getElementById("copy-bank");
+copyBtn.addEventListener("click", async () => {
+  const number = document.getElementById("bank-number").textContent.trim();
+  try {
+    await navigator.clipboard.writeText(number);
+    copyBtn.textContent = "✅ Хуулсан";
+  } catch {
+    copyBtn.textContent = "Гараар хуулна уу";
+  }
+  setTimeout(() => { copyBtn.textContent = "📋 Хуулах"; }, 2000);
+});
